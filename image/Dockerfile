@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # sol's default session image: Java, Node and Python on Ubuntu, with Claude Code, a nested
 # Docker engine and the usual development tools. Published as ghcr.io/solirius/devcontainer.
-FROM ubuntu:26.04@sha256:2431ef40ba297198424288808116592542a461063c4abe97e2bbe048582b8d49
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 ARG TARGETARCH
 
