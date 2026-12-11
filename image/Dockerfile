@@ -10,7 +10,7 @@ ARG NODE_VERSION=26.13.1
 # The default JDK; 25 is installed beside it. A deliberate choice rather than a Renovate bump.
 ARG JAVA_VERSION=21
 # renovate: datasource=maven depName=org.apache.maven:apache-maven
-ARG MAVEN_VERSION=3.10.2
+ARG MAVEN_VERSION=3.10.3
 # renovate: datasource=gradle-version depName=gradle
 ARG GRADLE_VERSION=9.9.4
 # renovate: datasource=github-releases depName=astral-sh/uv
