@@ -16,7 +16,7 @@ ARG GRADLE_VERSION=9.9.4
 # renovate: datasource=github-releases depName=astral-sh/uv
 ARG UV_VERSION=0.13.15
 # renovate: datasource=github-releases depName=mikefarah/yq
-ARG YQ_VERSION=v4.54.3
+ARG YQ_VERSION=v4.55.1
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
 ARG CLAUDE_CODE_VERSION=2.1.346
 
