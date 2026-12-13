@@ -14,7 +14,7 @@ ARG MAVEN_VERSION=3.10.3
 # renovate: datasource=gradle-version depName=gradle
 ARG GRADLE_VERSION=9.9.4
 # renovate: datasource=github-releases depName=astral-sh/uv
-ARG UV_VERSION=0.13.14
+ARG UV_VERSION=0.13.15
 # renovate: datasource=github-releases depName=mikefarah/yq
 ARG YQ_VERSION=v4.54.3
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
