@@ -18,7 +18,7 @@ ARG UV_VERSION=0.13.15
 # renovate: datasource=github-releases depName=mikefarah/yq
 ARG YQ_VERSION=v4.55.1
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.347
+ARG CLAUDE_CODE_VERSION=2.1.348
 
 ENV DEBIAN_FRONTEND=noninteractive \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
