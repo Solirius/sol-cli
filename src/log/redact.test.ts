@@ -62,15 +62,13 @@ describe("redact", () => {
 });
 
 describe("redactEnvValue", () => {
-  it.each([
-    ["AWS_BEARER_TOKEN_BEDROCK"],
-    ["CLAUDE_CODE_OAUTH_TOKEN"],
-    ["ANTHROPIC_CUSTOM_HEADERS"],
-    ["ANTHROPIC_API_KEY"]
-  ])("should mask the whole value of %s whatever shape it is", (name) => {
-    // Act / Assert
-    expect(redactEnvValue(name, "anything")).toBe(MASK);
-  });
+  it.each([["AWS_BEARER_TOKEN_BEDROCK"], ["CLAUDE_CODE_OAUTH_TOKEN"], ["ANTHROPIC_CUSTOM_HEADERS"], ["ANTHROPIC_API_KEY"]])(
+    "should mask the whole value of %s whatever shape it is",
+    (name) => {
+      // Act / Assert
+      expect(redactEnvValue(name, "anything")).toBe(MASK);
+    }
+  );
 
   it("should pass a harmless value through", () => {
     // Act / Assert

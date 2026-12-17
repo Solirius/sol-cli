@@ -15,18 +15,16 @@ function probe(overrides: Partial<ContainerProbe>): ContainerProbe {
 }
 
 describe("isInContainer", () => {
-  it.each<[keyof ContainerProbe]>([
-    ["forced"],
-    ["ownMarker"],
-    ["hasDockerEnv"],
-    ["hasRemoteContainersEnv"]
-  ])("should treat %s on its own as containerised", (signal) => {
-    // Act
-    const result = isInContainer(probe({ [signal]: true }));
+  it.each<[keyof ContainerProbe]>([["forced"], ["ownMarker"], ["hasDockerEnv"], ["hasRemoteContainersEnv"]])(
+    "should treat %s on its own as containerised",
+    (signal) => {
+      // Act
+      const result = isInContainer(probe({ [signal]: true }));
 
-    // Assert
-    expect(result).toBe(true);
-  });
+      // Assert
+      expect(result).toBe(true);
+    }
+  );
 
   it("should report nothing at all as not containerised", () => {
     // Act / Assert
@@ -97,19 +95,16 @@ describe("probeContainer", () => {
     expect(result).toMatchObject({ hasDockerEnv: true });
   });
 
-  it.each([
-    ["REMOTE_CONTAINERS"],
-    ["REMOTE_CONTAINERS_IPC"],
-    ["CODESPACES"],
-    ["SOL_IN_CONTAINER"],
-    ["SOL_FORCE_CONTAINER"]
-  ])("should read %s out of the environment", async (name) => {
-    // Act
-    const result = await probeContainer({ env: { [name]: "1" }, fs: createFakeFs() });
+  it.each([["REMOTE_CONTAINERS"], ["REMOTE_CONTAINERS_IPC"], ["CODESPACES"], ["SOL_IN_CONTAINER"], ["SOL_FORCE_CONTAINER"]])(
+    "should read %s out of the environment",
+    async (name) => {
+      // Act
+      const result = await probeContainer({ env: { [name]: "1" }, fs: createFakeFs() });
 
-    // Assert
-    expect(isInContainer(result)).toBe(true);
-  });
+      // Assert
+      expect(isInContainer(result)).toBe(true);
+    }
+  );
 
   it("should read SOL_FORCE_HOST out of the environment", async () => {
     // Act

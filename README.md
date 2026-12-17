@@ -28,27 +28,27 @@ The default image is [`ghcr.io/solirius/devcontainer`](https://github.com/Soliri
 
 ## What goes into the container
 
-| | |
-|---|---|
-| The repository | Bind-mounted at its own host path, so paths in transcripts match |
-| Claude's state | The `sol-claude` volume, shared by every session |
-| `~/.gitconfig`, `~/.ssh`, `~/.config/gh` | Read-only, when they exist (default image only) |
-| SSH agent | Forwarded from `$SSH_AUTH_SOCK` on Linux, or Docker Desktop's agent on macOS |
-| Build caches | The `sol-m2`, `sol-gradle`, `sol-npm` and `sol-pip` volumes, shared by every session |
+|                                          |                                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| The repository                           | Bind-mounted at its own host path, so paths in transcripts match                     |
+| Claude's state                           | The `sol-claude` volume, shared by every session                                     |
+| `~/.gitconfig`, `~/.ssh`, `~/.config/gh` | Read-only, when they exist (default image only)                                      |
+| SSH agent                                | Forwarded from `$SSH_AUTH_SOCK` on Linux, or Docker Desktop's agent on macOS         |
+| Build caches                             | The `sol-m2`, `sol-gradle`, `sol-npm` and `sol-pip` volumes, shared by every session |
 
 With a `devcontainer.json`, the file's own `mounts` replace the home binds and caches above. The repository, the Claude volume and the SSH agent are always added.
 
 ### devcontainer.json support
 
-| Property | Behaviour |
-|---|---|
-| `image` | Used instead of the default image |
-| `mounts` | String and object forms. `${localWorkspaceFolder}`, `${containerWorkspaceFolder}`, their `Basename` forms and `${localEnv:VAR[:default]}` are substituted. The host Docker socket is dropped |
-| `containerEnv` | Set on the container |
-| `remoteEnv` | Set on each session |
-| `runArgs` | Passed to `docker run`, except `--network`/`--net` |
-| `forwardPorts` | Numeric ports are published on `localhost` straight away |
-| `remoteUser` / `containerUser` | The user the session runs as. Otherwise the image's own user, otherwise root |
+| Property                       | Behaviour                                                                                                                                                                                    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `image`                        | Used instead of the default image                                                                                                                                                            |
+| `mounts`                       | String and object forms. `${localWorkspaceFolder}`, `${containerWorkspaceFolder}`, their `Basename` forms and `${localEnv:VAR[:default]}` are substituted. The host Docker socket is dropped |
+| `containerEnv`                 | Set on the container                                                                                                                                                                         |
+| `remoteEnv`                    | Set on each session                                                                                                                                                                          |
+| `runArgs`                      | Passed to `docker run`, except `--network`/`--net`                                                                                                                                           |
+| `forwardPorts`                 | Numeric ports are published on `localhost` straight away                                                                                                                                     |
+| `remoteUser` / `containerUser` | The user the session runs as. Otherwise the image's own user, otherwise root                                                                                                                 |
 
 `build`, `dockerComposeFile`, `features`, `workspaceFolder`/`workspaceMount` and the lifecycle commands are not supported. `sol` says so when a file uses them. An image that has no Claude Code needs curl or wget for the one-off download of its native binary, which is checksum-verified.
 
@@ -67,20 +67,20 @@ solr --list    # show what is waiting, in the order solr would restore it
 
 `sol` has no flags of its own. Everything is set with environment variables:
 
-| Variable | Effect |
-|---|---|
-| `SOL_IMAGE` | Image to use, overriding devcontainer.json and the default |
-| `SOL_PULL` | `daily` (default: pull if missing, otherwise check once a day), `always`, `missing` or `never` |
-| `SOL_MOUNTS` | Extra binds, written `/host:/container[:ro],…` |
-| `SOL_SESSION` | Container name to use instead of the one derived from the repository path |
-| `SOL_CLAUDE_VOLUME` | Volume for Claude's state (default `sol-claude`). Use it to keep work and personal logins apart |
-| `SOL_NO_SSH_AGENT=1` | Do not forward the SSH agent |
-| `SOL_NO_PORT_WATCH=1` | Do not publish ports, including `forwardPorts` |
-| `SOL_PORTS_PUBLIC=1` | Publish on `0.0.0.0` instead of `127.0.0.1` |
-| `SOL_DRY_RUN=1` | Print the `docker run` and `docker exec` commands and stop |
-| `SOL_VERBOSE=1` | Explain each decision on stderr |
-| `SOL_NO_UPDATE=1`, `SOL_OFFLINE=1` | Skip the check for a newer `sol` on npm |
-| `SOL_FORCE_HOST=1` / `SOL_FORCE_CONTAINER=1` | Override the in-container detection |
+| Variable                                     | Effect                                                                                          |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `SOL_IMAGE`                                  | Image to use, overriding devcontainer.json and the default                                      |
+| `SOL_PULL`                                   | `daily` (default: pull if missing, otherwise check once a day), `always`, `missing` or `never`  |
+| `SOL_MOUNTS`                                 | Extra binds, written `/host:/container[:ro],…`                                                  |
+| `SOL_SESSION`                                | Container name to use instead of the one derived from the repository path                       |
+| `SOL_CLAUDE_VOLUME`                          | Volume for Claude's state (default `sol-claude`). Use it to keep work and personal logins apart |
+| `SOL_NO_SSH_AGENT=1`                         | Do not forward the SSH agent                                                                    |
+| `SOL_NO_PORT_WATCH=1`                        | Do not publish ports, including `forwardPorts`                                                  |
+| `SOL_PORTS_PUBLIC=1`                         | Publish on `0.0.0.0` instead of `127.0.0.1`                                                     |
+| `SOL_DRY_RUN=1`                              | Print the `docker run` and `docker exec` commands and stop                                      |
+| `SOL_VERBOSE=1`                              | Explain each decision on stderr                                                                 |
+| `SOL_NO_UPDATE=1`, `SOL_OFFLINE=1`           | Skip the check for a newer `sol` on npm                                                         |
+| `SOL_FORCE_HOST=1` / `SOL_FORCE_CONTAINER=1` | Override the in-container detection                                                             |
 
 `sol` updates itself from npm when a newer version is published. It never uses sudo: if the global npm prefix is not writable, it prints the command to run instead.
 

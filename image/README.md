@@ -4,14 +4,14 @@ The default image for [`sol`](https://www.npmjs.com/package/@solirius-reply/ai-c
 
 It is Ubuntu 24.04 with:
 
-| | |
-|---|---|
-| Java | Temurin JDK 21 (the default) and 25, Maven, Gradle |
-| Node | The current LTS, with corepack (yarn, pnpm) |
-| Python | python3, pip, venv, pipx, uv |
-| Claude Code | Pinned per image. The auto-updater is off, so updates arrive as new images |
-| Docker | Docker CE with buildx and compose, run as a nested engine when the container is privileged |
-| Tools | git, git-lfs, gh, jq, yq, ripgrep, fd, shellcheck, make, build-essential, curl, wget, socat, tmux, vim, nano, zsh |
+|             |                                                                                                                   |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| Java        | Temurin JDK 21 (the default) and 25, Maven, Gradle                                                                |
+| Node        | The current LTS, with corepack (yarn, pnpm)                                                                       |
+| Python      | python3, pip, venv, pipx, uv                                                                                      |
+| Claude Code | Pinned per image. The auto-updater is off, so updates arrive as new images                                        |
+| Docker      | Docker CE with buildx and compose, run as a nested engine when the container is privileged                        |
+| Tools       | git, git-lfs, gh, jq, yq, ripgrep, fd, shellcheck, make, build-essential, curl, wget, socat, tmux, vim, nano, zsh |
 
 The default user is `sol`, uid 1000, in the `docker` and `sudo` groups with passwordless sudo.
 
